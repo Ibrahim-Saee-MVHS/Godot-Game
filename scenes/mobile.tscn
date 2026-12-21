@@ -32,6 +32,7 @@ texture = ExtResource("2_gb6av")
 modulate_color = Color(0.735357, 0.735357, 0.735357, 1)
 
 [node name="Mobile" type="CanvasLayer" unique_id=931413155]
+process_mode = 3
 script = ExtResource("1_vwgfj")
 
 [node name="Control" type="Control" parent="." unique_id=1838014188]
@@ -145,6 +146,7 @@ action_down = &"shoot_down"
 
 [node name="Ability" type="Control" parent="Control" unique_id=402670628]
 layout_mode = 1
+anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
