@@ -508,6 +508,7 @@ texture = ExtResource("2_5x7eg")
 stretch_mode = 5
 
 [node name="Title" type="Label" parent="Control/Control/HBoxContainer/Upgrade1/Button" unique_id=171170278]
+custom_maximum_size = Vector2(245, 92.793)
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.06405694
@@ -523,6 +524,7 @@ autowrap_mode = 3
 metadata/_edit_use_anchors_ = true
 
 [node name="Description" type="Label" parent="Control/Control/HBoxContainer/Upgrade1/Button" unique_id=1243406143]
+custom_maximum_size = Vector2(245, 171)
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.06405694
@@ -579,6 +581,7 @@ texture = ExtResource("2_5x7eg")
 stretch_mode = 5
 
 [node name="Title" type="Label" parent="Control/Control/HBoxContainer/Upgrade2/Button" unique_id=1631038754]
+custom_maximum_size = Vector2(245, 92.793)
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.06405694
@@ -594,6 +597,7 @@ autowrap_mode = 3
 metadata/_edit_use_anchors_ = true
 
 [node name="Description" type="Label" parent="Control/Control/HBoxContainer/Upgrade2/Button" unique_id=2112567004]
+custom_maximum_size = Vector2(245, 171)
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.06405694
@@ -648,6 +652,7 @@ texture = ExtResource("2_5x7eg")
 stretch_mode = 5
 
 [node name="Title" type="Label" parent="Control/Control/HBoxContainer/Upgrade3/Button" unique_id=1222372615]
+custom_maximum_size = Vector2(245, 92.793)
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.06405694
@@ -663,6 +668,7 @@ autowrap_mode = 3
 metadata/_edit_use_anchors_ = true
 
 [node name="Description" type="Label" parent="Control/Control/HBoxContainer/Upgrade3/Button" unique_id=1344290877]
+custom_maximum_size = Vector2(245, 171)
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.06405694

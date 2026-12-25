@@ -81,7 +81,13 @@ var UPGRADE = {
 	abilityPower = 0,
 	abilityDuration = 0,
 	abilityCooldown = 0,
-	abilitySpecial = {}
+	abilitySpecial = {},
+	# for upgrades that do complicated stuff, you should probably put any custom variables here
+	special = {
+		bloodlust = false,
+		bloodlustTimer = 5,
+		bloodlustMaxTimer = 5,
+	}
 }
 
 func _ready() -> void:
@@ -125,6 +131,18 @@ func level():
 func getPlayerInput():
 	return Input.get_vector("left", "right", "up", "down")
 
+func specialUpgrades(delta):
+	if UPGRADE.special.get("bloodlust", false) == true:
+		UPGRADE.special.get_or_add("bloodlustTimer", 10)
+		UPGRADE.special.get_or_add("bloodlustMaxTimer", 10)
+		UPGRADE.special.bloodlustTimer -= 10 * delta
+		SignalsGlobal.connect("enemy_hurt", heal.bind(1).unbind(2))
+		@warning_ignore("integer_division")
+		SignalsGlobal.connect("enemy_killed", heal.bind(floori(MAXHEALTH/10)).unbind(1))
+		if UPGRADE.special.get("bloodlustTimer", 10) <= 0:
+			UPGRADE.special.bloodlustTimer =  UPGRADE.special.bloodlustMaxTimer
+			dealDamage(1, 0, 0, global_position, true)
+
 func _process(delta):
 	if Global.isMobileDevice == false and Global.usingController == false: target_position = get_global_mouse_position()
 	else:
@@ -133,6 +151,7 @@ func _process(delta):
 	setBaseStats()
 	setAbilityStats()
 	setTotalStats()
+	specialUpgrades(delta)
 	$ShootIndicator.ROTATION = (target_position - global_position).angle()
 	
 	if Input.is_action_just_pressed("quick_upgrade") and OS.has_feature("editor"):
@@ -299,6 +318,8 @@ func setBaseStats():
 		BASEBULLETAMOUNT = 1
 		MAXBULLETAMOUNT = 5 - ((2 * (abs(UPGRADE.bulletVariance) / 8)) + UPGRADE.bulletUpgrades)
 		MINFIRERATE = 4
+	if UPGRADE.special.get("bloodlust", "false") == true:
+		MINFIRERATE += 1
 
 func setTotalStats():
 	HEALTH = clamp(HEALTH, 0, MAXHEALTH)
@@ -452,8 +473,8 @@ func explode(power, isPlayer, explosion_position):
 	EXPLOSION.playerExplosion = isPlayer
 	get_parent().call_deferred("add_child", EXPLOSION)
 
-func dealDamage(damage: float, inv: float, knockback_power = 0, area_position: Vector2 = Vector2.ZERO):
-	if INVULNERABILITY <= 0 and not has_node("Shield"):
+func dealDamage(damage: float, inv: float, knockback_power = 0, area_position: Vector2 = Vector2.ZERO, bypass_shield: bool = false):
+	if INVULNERABILITY <= 0 and not (bypass_shield == false and has_node("Shield")):
 		$Hit.pitch_scale = randf_range(0.9, 1.1)
 		$Hit.playing = true
 		# Global.SCREENSHAKEAMOUNT += 100 * 1 + (damage / max(round(float(MAXHEALTH) / 25), 1) )
@@ -471,6 +492,14 @@ func dealDamage(damage: float, inv: float, knockback_power = 0, area_position: V
 		knockbackPower = clampf(knockback_power, 2, 16)
 		knockbackDir = (area_position - global_position).angle()
 
+func heal(amount: int):
+	$Hit.pitch_scale = randf_range(0.9, 1.1)
+	$Hit.playing = true
+	Global.VIGNETTEINTENSITY = 0.25
+	Global.VIGNETTECOLOR = Vector3(0, 1, 0.75)
+	HEALTH += amount
+	Global.spawnDamageIndicator(global_position, amount)
+		
 func _on_area_2d_area_entered(area):
 	# bullets
 	if area is EnemyBullet:
@@ -508,10 +537,11 @@ func _on_area_2d_area_entered(area):
 		dealDamage(area.DAMAGE, MAXINVULNERABILITY * 2, area.EXPLOSIONPOWER, area.global_position)
 	
 	if area is HealthBox and HEALTH < MAXHEALTH:
-		$Health.pitch_scale = randf_range(0.9, 1.1)
-		$Health.playing = true
-		Global.VIGNETTEINTENSITY = 0.25
-		Global.VIGNETTECOLOR = Vector3(0, 1, 0.75)
-		HEALTH += area.healingAmount
-		Global.spawnDamageIndicator(global_position, area.healingAmount)
+		heal(area.healingAmount)
 		area.queue_free()
+		#$Health.pitch_scale = randf_range(0.9, 1.1)
+		#$Health.playing = true
+		#Global.VIGNETTEINTENSITY = 0.25
+		#Global.VIGNETTECOLOR = Vector3(0, 1, 0.75)
+		#HEALTH += area.healingAmount
+		#Global.spawnDamageIndicator(global_position, area.healingAmount)

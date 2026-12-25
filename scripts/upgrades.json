@@ -235,4 +235,11 @@
 		"description": "-6 BULLET SPEED but +2 DAMAGE & +3 DEFENSE.",
 		"weight": 0.35,
 	},
+	"bloodlust": {
+		"sprite": "res://assets/sprites/upgrade_icons/bloodlust.png",
+		"name": "Bloodlust",
+		"description": "You crave for flesh and blood.\n+8 DAMAGE, +40 HEALTH and +0.25 EXP MULTI but the game becomes harder overtime, you lose HEALTH quickly, injure or kill enemies to regain HEALTH.",
+		"weight": 0.175,
+		"rarity": "uncommon",
+	},
 }

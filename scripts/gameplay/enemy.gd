@@ -317,6 +317,7 @@ func _process(delta):
 		DEATH.TYPE = TYPE
 		Global.SCREENSHAKE(150, 0.75)
 		get_parent().add_child(DEATH)
+		SignalsGlobal.enemy_killed.emit.call_deferred(TYPE)
 		get_parent().get_node("Player").EXP += EXP
 		queue_free()
 	if get_parent().get_node("Player").HEALTH <= 0:
@@ -429,6 +430,7 @@ func deal_damage(area:Area2D, invulnerablity:float, knockback_type:String = "def
 		shaderMaterial.shader = Global.shaders.flash
 		HEALTH -= area.DAMAGE
 		HITSTUN = invulnerablity
+		SignalsGlobal.enemy_hurt.emit.call_deferred(TYPE, area.DAMAGE)
 		if knockback_type == "none":
 			pass
 		elif knockback_type == "explosion":

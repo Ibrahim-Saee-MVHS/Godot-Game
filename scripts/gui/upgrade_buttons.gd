@@ -78,7 +78,7 @@ func removeUpgrades(totalUpgrades):
 	if player.bulletType == "normal":
 		totalUpgrades.erase("normalcy")
 		
-	if player.bulletType == "flame" and player.UPGRADE.bulletUpgrades >= 4:
+	if player.bulletType == "flame" and player.UPGRADE.bulletUpgrades >= 4 or (player.UPGRADE.special.get("bloodlust") == true):
 		totalUpgrades.erase("flamethrower")
 		
 	if player.bulletType == "plasma" and player.UPGRADE.bulletUpgrades >= 2:
@@ -123,13 +123,13 @@ func removeUpgrades(totalUpgrades):
 	if player.MAXHEALTH <= 20:
 		totalUpgrades.erase("card_picker")
 	
-	if player.bulletType == "water" and player.UPGRADE.bulletUpgrades >= 4:
+	if player.bulletType == "water" and player.UPGRADE.bulletUpgrades >= 4 or (player.UPGRADE.special.get("bloodlust") == true):
 		totalUpgrades.erase("pressure_washer")
 	
-	if (player.bulletType == "dark" and player.UPGRADE.bulletUpgrades >= 1) or player.bulletType == "light":
+	if (player.bulletType == "dark" and (player.UPGRADE.bulletUpgrades >= 1)) or player.bulletType == "light":
 		totalUpgrades.erase("dark_pulse")
 	
-	if (player.bulletType == "light" and player.UPGRADE.bulletUpgrades >= 1) or player.bulletType == "dark":
+	if (player.bulletType == "light" and player.UPGRADE.bulletUpgrades >= 1) or player.bulletType == "dark" or (player.UPGRADE.special.get("bloodlust") == true):
 		totalUpgrades.erase("lightbolt")
 	
 	if player.ABILITY == "leaf_summon" and player.UPGRADE.abilityPower >= 5:
@@ -161,5 +161,8 @@ func removeUpgrades(totalUpgrades):
 	
 	if player.BULLETSPEED <= 150:
 		totalUpgrades.erase("slow_steady")
+	
+	if (player.UPGRADE.special.get("bloodlust") == true) or (player.MAXHEALTH < 25) or (player.bulletType == "flame" or player.bulletType == "water" or player.bulletType == "light"):
+		totalUpgrades.erase("bloodlust")
 	
 	return totalUpgrades

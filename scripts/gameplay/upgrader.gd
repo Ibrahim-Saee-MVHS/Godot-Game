@@ -227,3 +227,12 @@ func upgrade(selectedUpgrade):
 				playerNode.UPGRADE.bulletSpeed -= 6
 				playerNode.UPGRADE.damage += 2
 				playerNode.UPGRADE.defense += 3
+			"bloodlust":
+				playerNode.UPGRADE.special.bloodlust = true
+				playerNode.UPGRADE.damage += 8
+				playerNode.UPGRADE.health += 40
+				playerNode.HEALTH += 40
+				get_tree().current_scene.ENEMYMAXSPAWNTIMER -= 6
+				get_tree().current_scene.ENEMYMINSPAWNTIMER -= 2
+				get_tree().current_scene.EXPMULTIPLIER += 0.25
+				get_tree().current_scene.DIFFICULTYINCREMENT += 0.1
